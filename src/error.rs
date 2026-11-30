@@ -18,6 +18,8 @@ pub enum Error {
     MissingCookie,
     /// The rating value is invalid.
     InvalidRating,
+    /// The revision id is not valid.
+    InvalidRevisionId,
     /// Transport or underlying client error.
     ClientError(String),
 }
@@ -32,6 +34,7 @@ impl std::fmt::Display for Error {
             Self::UnexpectedStatusCode(c) => write!(f, "Unexpected status code: {c}"),
             Self::MissingCookie => write!(f, "Set-Cookie header was missing from the response"),
             Self::InvalidRating => write!(f, "Invalid rating value"),
+            Self::InvalidRevisionId => write!(f, "Invalid revision id"),
             Self::ClientError(s) => write!(f, "Client Error: {s}"),
         }
     }

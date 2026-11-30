@@ -38,6 +38,15 @@ impl From<RevisionId> for u32 {
     }
 }
 
+impl std::str::FromStr for RevisionId {
+    type Err = Error;
+
+    fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
+        let v = s.parse::<u32>().map_err(|_| Error::InvalidRevisionId)?;
+        Ok(RevisionId(v))
+    }
+}
+
 impl std::fmt::Display for RevisionId {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.0)
